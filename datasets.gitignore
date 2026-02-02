@@ -1,0 +1,6 @@
+# Ignore all JSON/CSV dataset files
+*.json
+*.csv
+*.parquet
+
+

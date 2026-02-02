@@ -1,0 +1,207 @@
+HBase Shell
+Use "help" to get list of supported commands.
+Use "exit" to quit this interactive shell.
+For Reference, please visit: http://hbase.apache.org/2.0/book.html#shell
+Version 2.1.3, rda5ec9e4c06c537213883cca8f3cc9a7c19daf67, Mon Feb 11 15:45:33 CST 2019
+Took 0.0038 seconds
+create 'user_sessions',
+  { NAME => 'metadata', VERSIONS => 1 },
+  { NAME => 'products', VERSIONS => 1 },
+  { NAME => 'cart', VERSIONS => 1 },
+  { NAME => 'transaction', VERSIONS => 1 }
+
+ERROR: Table already exists: user_sessions!
+
+For usage try 'help "create"'
+
+Took 0.7268 seconds
+
+create 'product_metrics',
+  { NAME => 'info', VERSIONS => 1 },
+  { NAME => 'metrics', VERSIONS => 1 }
+
+ERROR: Table already exists: product_metrics!
+
+For usage try 'help "create"'
+
+Took 0.1203 seconds
+
+list
+TABLE
+product_metrics
+user_sessions
+2 row(s)
+Took 0.0257 seconds
+["product_metrics", "user_sessions"]
+
+
+
+
+
+
+
+
+
+
+
+Microsoft Windows [Version 10.0.26100.7623]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\m2nil>docker pull harisekhon/hbase
+Using default tag: latest
+latest: Pulling from harisekhon/hbase
+Digest: sha256:c65ce56799f59fab86eb8995a628c878c28c03189c0fd27285c6ebef4cb016fa
+Status: Image is up to date for harisekhon/hbase:latest
+docker.io/harisekhon/hbase:latest
+
+C:\Users\m2nil>docker run -d --name hbase -p 16010:16010 -p 2181:2181 harisekhon/hbase
+docker: Error response from daemon: Conflict. The container name "/hbase" is already in use by container "15318055c41780acb32e68bbf179dfdd02281c42c8bfc852307838765ed1f890". You have to remove (or rename) that container to be able to reuse that name.
+
+Run 'docker run --help' for more information
+
+C:\Users\m2nil>docker ps -a
+CONTAINER ID   IMAGE              COMMAND            CREATED      STATUS                      PORTS                                                                                                                                     NAMES
+15318055c417   harisekhon/hbase   "/entrypoint.sh"   3 days ago   Exited (255) 25 hours ago   8080/tcp, 0.0.0.0:2181->2181/tcp, 8085/tcp, 9095/tcp, 0.0.0.0:9090->9090/tcp, 16000/tcp, 16201/tcp, 0.0.0.0:16010->16010/tcp, 16301/tcp   hbase
+
+C:\Users\m2nil>docker rm hbase
+hbase
+
+C:\Users\m2nil>docker run -d --name hbase -p 16010:16010 -p 2181:2181 harisekhon/hbase
+db84cd3f0357af7b5471c51a0253a5e35ec4b1e735dad919c111393efe764ee3
+
+C:\Users\m2nil>docker ps
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS                                                                                          NAMES
+db84cd3f0357   harisekhon/hbase   "/entrypoint.sh"   12 seconds ago   Up 11 seconds   0.0.0.0:2181->2181/tcp, [::]:2181->2181/tcp, 0.0.0.0:16010->16010/tcp, [::]:16010->16010/tcp   hbase
+
+C:\Users\m2nil>docker exec -it hbase hbase shell
+2026-01-28 12:03:12,154 WARN  [main] util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+HBase Shell
+Use "help" to get list of supported commands.
+Use "exit" to quit this interactive shell.
+For Reference, please visit: http://hbase.apache.org/2.0/book.html#shell
+Version 2.1.3, rda5ec9e4c06c537213883cca8f3cc9a7c19daf67, Mon Feb 11 15:45:33 CST 2019
+Took 0.0027 seconds
+hbase(main):001:0> create 'user_sessions',
+hbase(main):002:0*   { NAME => 'metadata', VERSIONS => 1 },
+hbase(main):003:0*   { NAME => 'products', VERSIONS => 1 },
+hbase(main):004:0*   { NAME => 'cart', VERSIONS => 1 },
+hbase(main):005:0*   { NAME => 'transaction', VERSIONS => 1 }
+Created table user_sessions
+Took 1.2695 seconds
+=> Hbase::Table - user_sessions
+hbase(main):006:0> list
+TABLE
+user_sessions
+1 row(s)
+Took 0.0216 seconds
+=> ["user_sessions"]
+hbase(main):007:0> create 'product_metrics',
+hbase(main):008:0*   { NAME => 'info', VERSIONS => 1 },
+hbase(main):009:0*   { NAME => 'metrics', VERSIONS => 1 }
+Created table product_metrics
+Took 0.7691 seconds
+=> Hbase::Table - product_metrics
+hbase(main):010:0> list
+TABLE
+product_metrics
+user_sessions
+2 row(s)
+Took 0.0089 seconds
+=> ["product_metrics", "user_sessions"]
+hbase(main):011:0> hbase thrift start -threadpool
+NameError: undefined local variable or method `threadpool' for main:Object
+
+hbase(main):012:0> docker stop hbase
+NameError: undefined local variable or method `hbase' for main:Object
+Did you mean?  @hbase
+
+hbase(main):013:0> docker rm hbase
+NameError: undefined local variable or method `hbase' for main:Object
+Did you mean?  @hbase
+
+hbase(main):014:0> exit
+
+C:\Users\m2nil>docker stop hbase
+hbase
+
+C:\Users\m2nil>docker rm hbase
+hbase
+
+C:\Users\m2nil>docker run -d --name hbase \
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+
+C:\Users\m2nil>  -p 16010:16010 \   # Web UI
+'-p' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\m2nil>  -p 2181:2181 \     # Zookeeper
+'-p' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\m2nil>  -p 9090:9090 \     # Thrift for Python
+'-p' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\m2nil>  harisekhon/hbase
+'harisekhon' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\m2nil>docker run -d --name hbase -p 16010:16010 -p 2181:2181 -p 9090:9090 harisekhon/hbase
+6fc45d1008f0b99c10f53403f482090c044dc516ee911365f38cc63816549872
+
+C:\Users\m2nil>docker exec -it hbase bash
+hbase-daemon.sh start thrift
+exit
+bash-4.4# hbase-daemon.sh start thrift
+thrift running as process 411. Stop it first.
+bash-4.4# exit
+exit
+
+C:\Users\m2nil>docker exec -i hbase hbase shell < C:\Bigdata_analytics_project\data\create_tables.txt
+The system cannot find the file specified.
+
+C:\Users\m2nil>docker exec -i hbase hbase shell < C:\Bigdata_analytics_project\data\create Hbase tables.txt
+The system cannot find the file specified.
+
+C:\Users\m2nil>docker exec -i hbase hbase shell < C:\Bigdata_analytics_project\data\create_Hbase_tables.txt
+2026-01-28 13:47:41,045 WARN  [main] util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+HBase Shell
+Use "help" to get list of supported commands.
+Use "exit" to quit this interactive shell.
+For Reference, please visit: http://hbase.apache.org/2.0/book.html#shell
+Version 2.1.3, rda5ec9e4c06c537213883cca8f3cc9a7c19daf67, Mon Feb 11 15:45:33 CST 2019
+Took 0.0025 seconds
+stty: standard input: Not a tty
+create 'user_sessions',
+  { NAME => 'metadata', VERSIONS => 1 },
+  { NAME => 'products', VERSIONS => 1 },
+  { NAME => 'cart', VERSIONS => 1 },
+  { NAME => 'transaction', VERSIONS => 1 }
+Created table user_sessions
+Took 1.3782 seconds
+Hbase::Table - user_sessions
+
+create 'product_metrics',
+  { NAME => 'info', VERSIONS => 1 },
+  { NAME => 'metrics', VERSIONS => 1 }
+Created table product_metrics
+Took 0.7370 seconds
+Hbase::Table - product_metrics
+
+list
+TABLE
+product_metrics
+user_sessions
+2 row(s)
+Took 0.0263 seconds
+["product_metrics", "user_sessions"]
+
+
+C:\Users\m2nil>docker exec -i hbase hbase shell < C:\Bigdata_analytics_project\data\create_Hbase_tables.txt > C:\Bigdata_analytics_project\data\hbase_log.txt
+2026-01-28 13:51:39,937 WARN  [main] util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+stty: standard input: Not a tty
+
+C:\Users\m2nil>
+
